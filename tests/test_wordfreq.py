@@ -105,7 +105,9 @@ def test_format_table_empty_returns_empty_string() -> None:
 # --- CLI: input and options -----------------------------------------------
 
 
-def test_cli_top_and_min_len(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_cli_top_and_min_len(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     sample = tmp_path / "sample.txt"
     sample.write_text("to be or not to be that is the question", encoding="utf-8")
     rc = main([str(sample), "--min-len", "3", "--top", "2"])
